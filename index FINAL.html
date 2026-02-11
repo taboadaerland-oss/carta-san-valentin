@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz San Valentín 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  max-width:420px;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+  z-index:2;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#e63956;
+}
+
+.sorpresa{
+  display:none;
+  margin-top:20px;
+  font-size:18px;
+  color:#ff4d6d;
+  animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer{
+  from{opacity:0; transform:scale(.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* Corazones */
+.corazon{
+  position:absolute;
+  color:white;
+  font-size:20px;
+  animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+  0%{transform:translateY(100vh); opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>💖 FELIZ SAN VALENTÍN<br>NICOLE💖</h1>
+
+  <p>
+    Hola mi amor, esta carta es para recordarte lo especial que eres para mí
+    y lo importante que eres en mi vida, sabes que eres y seras el gran amor 
+    de mi vida y se que siempre contare contigo, sin pensarlo ya vamos 8 años 
+    y vamos por muchos años mas siempre a tu lado mi Niki eres y seras lo 
+    mejor que tengo te amo mucho y que nuestro amor sigue creciendo 💕💕💕💕💕
+  </p>
+
+  <button onclick="mostrarSorpresa()">💌 Abreme </button>
+
+  <div class="sorpresa" id="sorpresa">
+
+  <img src="foto.JPG" alt="Mi amor"
+       style="
+       width:150px;
+       height:auto;
+       border-radius:15px;
+       display:block;
+       margin:15px auto;
+     ">
+
+  💕 Te amo muchísimo 💕<br>
+  Siempre estaré contigo 😘<br><br>
+
+</div>
+
+
+<!-- Música -->
+<audio id="musica" loop>
+  <source src="musia.mp3.mp3"audio/mpeg">
+</audio>
+
+<script>
+function mostrarSorpresa(){
+  document.getElementById("sorpresa").style.display="block";
+  document.getElementById("musica").play();
+
+  // crear corazones
+  setInterval(()=>{
+    const c=document.createElement("div");
+    c.className="corazon";
+    c.innerHTML="💖";
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
+
+
+
